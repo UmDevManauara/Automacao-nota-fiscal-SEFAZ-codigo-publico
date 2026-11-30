@@ -1,0 +1,11 @@
+[Unit]
+Description=Youmart full XML recovery every fifteen minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=15min
+AccuracySec=30s
+Unit=youmart-sefaz-complete.service
+
+[Install]
+WantedBy=timers.target

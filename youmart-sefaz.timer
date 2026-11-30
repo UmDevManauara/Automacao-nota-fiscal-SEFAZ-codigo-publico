@@ -1,0 +1,14 @@
+[Unit]
+Description=Daily SEFAZ collection at 07:00 America/Manaus
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 America/Manaus
+# One-time incremental validation after the mandatory SEFAZ cooldown.
+OnCalendar=2026-11-12 19:11:03 UTC
+Persistent=true
+AccuracySec=1min
+RandomizedDelaySec=30
+Unit=youmart-sefaz.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+privado/
+dados/
+.env
+*.pfx
+*.p12
+*.pem
+__pycache__/
+
+.env
+*.pfx
+*.pem
+privado/
+dados/
+state/
+api_key.txt
+__pycache__/

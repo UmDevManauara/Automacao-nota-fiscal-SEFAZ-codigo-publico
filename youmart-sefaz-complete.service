@@ -1,0 +1,24 @@
+[Unit]
+Description=Youmart SEFAZ awareness and full XML recovery
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=usuario-servico
+Group=usuario-servico
+WorkingDirectory=/opt/sefaz-automacao
+ExecStart=/usr/bin/python3 "/opt/sefaz-automacao/sefaz_pipeline.py"
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+TimeoutStartSec=15min
+Nice=15
+CPUQuota=30%
+MemoryMax=384M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths="/opt/sefaz-automacao/dados"
+RestrictSUIDSGID=true
+
